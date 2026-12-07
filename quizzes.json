@@ -1,0 +1,102 @@
+{
+  "1": [
+    {
+      "q": "What is the smallest unit of a digital image?",
+      "options": ["Pixel", "Byte", "Frame", "Kernel"],
+      "answer": 0,
+      "explain": "A pixel is one picture element. An image is a grid of pixels."
+    },
+    {
+      "q": "In OpenCV, what order does cv2.imread use for colour channels?",
+      "options": ["RGB", "BGR", "HSV", "CMYK"],
+      "answer": 1,
+      "explain": "OpenCV stores colour images as Blue, Green, Red (BGR)."
+    },
+    {
+      "q": "What does img.shape return for a colour image of 480 rows and 640 columns?",
+      "options": ["(640, 480, 3)", "(480, 640, 3)", "(480, 640)", "(3, 480, 640)"],
+      "answer": 1,
+      "explain": "shape is (height, width, channels), so rows come first."
+    }
+  ],
+  "2": [
+    {
+      "q": "Which function converts a colour image to grayscale?",
+      "options": ["cv2.resize", "cv2.cvtColor", "cv2.threshold", "cv2.imwrite"],
+      "answer": 1,
+      "explain": "cv2.cvtColor converts between colour spaces, including BGR to grayscale."
+    },
+    {
+      "q": "In a binary threshold, what happens to pixels above the threshold value?",
+      "options": ["They become 0", "They become 255", "They are removed", "They are blurred"],
+      "answer": 1,
+      "explain": "Pixels above the threshold become the maximum value (255 for 8-bit images)."
+    },
+    {
+      "q": "How do you crop the top-left 100 by 100 pixels of an image img?",
+      "options": ["img[0:100, 0:100]", "img[100:0, 100:0]", "img(0,100,0,100)", "crop(img, 100)"],
+      "answer": 0,
+      "explain": "NumPy-style slicing is rows first, then columns: img[rows, columns]."
+    }
+  ],
+  "3": [
+    {
+      "q": "Which filter is most effective at removing salt-and-pepper noise?",
+      "options": ["Median blur", "Canny edge", "Erosion", "Histogram"],
+      "answer": 0,
+      "explain": "Median blur replaces each pixel with the median of its neighbours, which removes isolated noisy pixels well."
+    },
+    {
+      "q": "What does Canny edge detection primarily find?",
+      "options": ["Colour regions", "Sharp changes in intensity", "Faces", "Image size"],
+      "answer": 1,
+      "explain": "Edges are places where pixel intensity changes sharply."
+    },
+    {
+      "q": "What does dilation do to white regions in a binary image?",
+      "options": ["Makes them bigger", "Makes them smaller", "Changes their colour", "Removes the image"],
+      "answer": 0,
+      "explain": "Dilation grows white (foreground) regions. Erosion shrinks them."
+    }
+  ],
+  "4": [
+    {
+      "q": "Which function finds the outlines of shapes in a binary image?",
+      "options": ["cv2.findContours", "cv2.imshow", "cv2.flip", "cv2.VideoWriter"],
+      "answer": 0,
+      "explain": "cv2.findContours returns the boundaries of white objects."
+    },
+    {
+      "q": "In frame differencing for motion detection, what do we compare?",
+      "options": ["Two consecutive frames", "Two colour channels", "Two image files on disk", "Two screen sizes"],
+      "answer": 0,
+      "explain": "Pixels that change between consecutive frames indicate motion."
+    },
+    {
+      "q": "Which call reads frames from a webcam?",
+      "options": ["cv2.VideoCapture(0)", "cv2.imread(0)", "cv2.webcam()", "cv2.Canny(0)"],
+      "answer": 0,
+      "explain": "VideoCapture(0) opens the default camera. Use cap.read() in a loop to get frames."
+    }
+  ],
+  "5": [
+    {
+      "q": "Which is a responsible-use concern for a camera-based project?",
+      "options": ["Privacy of people in the frame", "Choosing a bright colour", "Using a large monitor", "Naming the file"],
+      "answer": 0,
+      "explain": "Cameras can capture people, so consent and privacy must be respected. Don't identify or judge people in projects."
+    },
+    {
+      "q": "What is a typical limitation of classical rule-based methods like thresholding?",
+      "options": ["They are sensitive to lighting changes", "They need a GPU", "They cannot run in Python", "They only work on videos"],
+      "answer": 0,
+      "explain": "Fixed thresholds and rules often fail when lighting changes."
+    },
+    {
+      "q": "In object detection, what does a confidence score tell you?",
+      "options": ["How sure the model is about its label", "The image file size", "The number of colours", "The camera speed"],
+      "answer": 0,
+      "explain": "A higher confidence means the model is more sure, but it can still be wrong."
+    }
+  ]
+}
