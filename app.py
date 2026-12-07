@@ -5,15 +5,47 @@ from datetime import datetime
 
 import streamlit as st
 
+st.set_page_config(page_title="CV Mentor (Free)", page_icon="👁️")
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 FEEDBACK_FILE = os.path.join(BASE, "feedback.csv")
 
-with open(os.path.join(BASE, "quizzes.json"), encoding="utf-8") as f:
+def find_file(name):
+    """Find a file anywhere in the project folder, ignoring upper/lower case."""
+    target = name.lower()
+    for root, dirs, files in os.walk(BASE):
+        dirs[:] = [d for d in dirs if d not in ("venv", ".git", "__pycache__")]
+        for f in files:
+            if f.strip().lower() == target:
+                return os.path.join(root, f)
+    return None
+
+
+def all_project_files():
+    found = []
+    for root, dirs, files in os.walk(BASE):
+        dirs[:] = [d for d in dirs if d not in ("venv", ".git", "__pycache__")]
+        for f in files:
+            found.append(os.path.relpath(os.path.join(root, f), BASE))
+    return sorted(found)
+
+
+quiz_path = find_file("quizzes.json")
+if quiz_path is None:
+    st.error("quizzes.json is missing from the project. Please upload it next to app.py.")
+    st.stop()
+with open(quiz_path, encoding="utf-8") as f:
     QUIZZES = json.load(f)
 
 
 def load_lesson(n):
-    with open(os.path.join(BASE, "content", f"class{n}.md"), encoding="utf-8") as f:
+    path = find_file(f"class{n}.md")
+    if path is None:
+        return (f"**Lesson file `class{n}.md` was not found.**\n\n"
+                "Please upload it into the `content` folder of the project.\n\n"
+                "Files the app can see right now:\n\n"
+                + "\n".join(f"- `{p}`" for p in all_project_files()))
+    with open(path, encoding="utf-8") as f:
         return f.read()
 
 
@@ -26,7 +58,6 @@ def save_feedback(row):
         writer.writerow(row)
 
 
-st.set_page_config(page_title="CV Mentor (Free)", page_icon="👁️")
 st.title("CV Mentor: Computer Vision with Python & OpenCV")
 
 class_no = st.sidebar.selectbox("Choose your class", [1, 2, 3, 4, 5],
